@@ -81,13 +81,12 @@ public class BodyManager {
         }
 
         BodyCreationSettings bodyCreationSettings = JoltNew.BodyCreationSettings(JoltNew.MeshShapeSettings(triangles), inPosition, Quat.sIdentity(), EMotionType.Static, Layers.NON_MOVING);
+        bodyCreationSettings.set_mFriction(TERRAIN_FRICTION);
         Body terrainBody = bodyInterface.CreateBody(bodyCreationSettings);
         bodyInterface.AddBody(terrainBody.GetID(), EActivation.DontActivate);
         triangles.dispose();
         bodyCreationSettings.dispose();
         inPosition.dispose();
-
-        terrainBody.SetFriction(TERRAIN_FRICTION);
 
         return terrainBody;
     }
